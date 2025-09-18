@@ -1,0 +1,332 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: background-color 0.3s ease;
+}
+
+/* Theme backgrounds */
+body.light {
+    background: #f0f0f3;
+}
+
+body.dark {
+    background: #2d3748;
+}
+
+.calculator {
+    width: 280px;
+    padding: 30px 25px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* Light calculator theme */
+.calculator.light {
+    background: #f0f0f3;
+    box-shadow: 
+        15px 15px 35px #d0d0d3,
+        -15px -15px 35px #ffffff;
+}
+
+/* Dark calculator theme */
+.calculator.dark {
+    background: #2d3748;
+    box-shadow: 
+        15px 15px 35px #1a202c,
+        -15px -15px 35px #404c5a;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 22px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+}
+
+.theme-toggle.light {
+    background: #e8e8eb;
+    box-shadow: 
+        inset 4px 4px 8px #d0d0d3,
+        inset -4px -4px 8px #ffffff;
+}
+
+.theme-toggle.dark {
+    background: #374151;
+    box-shadow: 
+        inset 4px 4px 8px #1f2937,
+        inset -4px -4px 8px #4b5563;
+}
+
+.toggle-switch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.toggle-switch.light {
+    background: linear-gradient(145deg, #ffffff, #e8e8eb);
+    box-shadow: 
+        2px 2px 4px #d0d0d3,
+        -2px -2px 4px #ffffff;
+    transform: translateX(0);
+}
+
+.toggle-switch.dark {
+    background: linear-gradient(145deg, #60a5fa, #3b82f6);
+    box-shadow: 
+        2px 2px 4px #1f2937,
+        -2px -2px 4px #4b5563;
+    transform: translateX(18px);
+}
+
+.display-container {
+    margin-bottom: 25px;
+}
+
+.display {
+    width: 100%;
+    height: 70px;
+    border: none;
+    border-radius: 20px;
+    font-size: 36px;
+    font-weight: 300;
+    text-align: right;
+    padding: 0 20px;
+    outline: none;
+    font-family: 'SF Mono', Consolas, monospace;
+    transition: all 0.3s ease;
+}
+
+.display.light {
+    background: #f0f0f3;
+    color: #2d3748;
+    box-shadow: 
+        inset 8px 8px 16px #d0d0d3,
+        inset -8px -8px 16px #ffffff;
+}
+
+.display.dark {
+    background: #2d3748;
+    color: #60a5fa;
+    box-shadow: 
+        inset 8px 8px 16px #1a202c,
+        inset -8px -8px 16px #404c5a;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.btn {
+    height: 50px;
+    border: none;
+    border-radius: 25px;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+/* Light theme buttons */
+.btn.light {
+    background: #f0f0f3;
+    color: #2d3748;
+    box-shadow: 
+        5px 5px 10px #d0d0d3,
+        -5px -5px 10px #ffffff;
+}
+
+.btn.light:hover {
+    transform: translateY(-1px);
+    box-shadow: 
+        6px 6px 12px #d0d0d3,
+        -6px -6px 12px #ffffff;
+}
+
+.btn.light:active {
+    transform: translateY(0);
+    box-shadow: 
+        inset 3px 3px 6px #d0d0d3,
+        inset -3px -3px 6px #ffffff;
+}
+
+/* Dark theme buttons */
+.btn.dark {
+    background: #2d3748;
+    color: #e2e8f0;
+    box-shadow: 
+        5px 5px 10px #1a202c,
+        -5px -5px 10px #404c5a;
+}
+
+.btn.dark:hover {
+    transform: translateY(-1px);
+    box-shadow: 
+        6px 6px 12px #1a202c,
+        -6px -6px 12px #404c5a;
+}
+
+.btn.dark:active {
+    transform: translateY(0);
+    box-shadow: 
+        inset 3px 3px 6px #1a202c,
+        inset -3px -3px 6px #404c5a;
+}
+
+/* Number buttons */
+.btn.number {
+    font-weight: 400;
+}
+
+/* Function buttons (C, +/-, %) */
+.btn.function.light {
+    background: linear-gradient(145deg, #e8e8eb, #d0d0d3);
+    color: #2d3748;
+}
+
+.btn.function.dark {
+    background: linear-gradient(145deg, #374151, #1f2937);
+    color: #9ca3af;
+}
+
+/* Operator buttons */
+.btn.operator.light {
+    background: linear-gradient(145deg, #fbbf24, #f59e0b);
+    color: white;
+    box-shadow: 
+        5px 5px 10px #d0d0d3,
+        -5px -5px 10px #ffffff,
+        inset 1px 1px 2px rgba(255,255,255,0.2);
+}
+
+.btn.operator.dark {
+    background: linear-gradient(145deg, #f59e0b, #d97706);
+    color: white;
+    box-shadow: 
+        5px 5px 10px #1a202c,
+        -5px -5px 10px #404c5a,
+        inset 1px 1px 2px rgba(255,255,255,0.1);
+}
+
+.btn.operator:active {
+    background: linear-gradient(145deg, #d97706, #b45309) !important;
+}
+
+/* Equals button */
+.btn.equals {
+    grid-column: span 1;
+    grid-row: span 2;
+    height: 115px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.btn.equals.light {
+    background: linear-gradient(145deg, #fbbf24, #f59e0b);
+    color: white;
+    box-shadow: 
+        5px 5px 10px #d0d0d3,
+        -5px -5px 10px #ffffff,
+        inset 1px 1px 2px rgba(255,255,255,0.2);
+}
+
+.btn.equals.dark {
+    background: linear-gradient(145deg, #f59e0b, #d97706);
+    color: white;
+    box-shadow: 
+        5px 5px 10px #1a202c,
+        -5px -5px 10px #404c5a,
+        inset 1px 1px 2px rgba(255,255,255,0.1);
+}
+
+/* Zero button - spans 2 columns */
+.btn.zero {
+    grid-column: span 2;
+    width: 115px;
+    justify-self: start;
+}
+
+/* Active button state */
+.btn.pressed {
+    transform: scale(0.98) !important;
+    transition: transform 0.1s ease !important;
+}
+
+/* Button press animation with color */
+.btn.number.pressed.light {
+    background: linear-gradient(145deg, #ef4444, #dc2626) !important;
+    color: white !important;
+}
+
+.btn.number.pressed.dark {
+    background: linear-gradient(145deg, #ef4444, #dc2626) !important;
+    color: white !important;
+}
+
+/* Responsive design */
+@media (max-width: 400px) {
+    .calculator {
+        width: 260px;
+        padding: 25px 20px;
+    }
+    
+    .btn {
+        height: 45px;
+        font-size: 18px;
+    }
+    
+    .btn.equals {
+        height: 105px;
+        font-size: 24px;
+    }
+    
+    .btn.zero {
+        width: 105px;
+    }
+    
+    .display {
+        font-size: 28px;
+        height: 60px;
+    }
+}
+
+/* Error state */
+.display.error {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 20%, 40%, 60%, 80%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-3px);
+    }
+}
